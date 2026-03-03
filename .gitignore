@@ -1,0 +1,15 @@
+# General ignored files
+.DS_Store
+Thumbs.db
+
+# Ignored raw assets in the root folder (only keep HTML/CSS/JS)
+*.pdf
+*.txt
+Screenshot*.jpg
+clinic-*.jpg
+owner.jpg
+logo.jpg
+dental.html
+
+# Only keep the assets folder images
+!assets/images/
