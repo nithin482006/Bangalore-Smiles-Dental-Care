@@ -2404,3 +2404,287 @@ button {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--gold);
 }
+
+/* ============================================================
+   NEW: Mobile Nav Overlay Backdrop
+   ============================================================ */
+.nav-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 998;
+  backdrop-filter: blur(2px);
+}
+.nav-backdrop.active { display: block; }
+
+/* Mobile nav slide-in */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .nav-cta #navBook { display: none; }
+
+  .nav-links {
+    position: fixed;
+    top: 0; right: 0;
+    width: min(320px, 85vw);
+    height: 100vh;
+    background: #fff;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 0;
+    padding: 80px 28px 40px;
+    z-index: 999;
+    transform: translateX(100%);
+    transition: transform .35s cubic-bezier(.4,0,.2,1);
+    box-shadow: -8px 0 40px rgba(0,0,0,.15);
+  }
+  .nav-links.open { transform: translateX(0); }
+
+  .nav-links a {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    width: 100%;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .nav-links a:last-child { border-bottom: none; }
+  .nav-links a::after { display: none; }
+}
+
+/* ============================================================
+   NEW: Google Maps Embed
+   ============================================================ */
+.map-embed-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-top: 24px;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.map-embed-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 260px;
+  border: none;
+}
+
+/* ============================================================
+   NEW: Time Slot Picker
+   ============================================================ */
+#preferredTime {
+  font-family: var(--font-sans);
+}
+#preferredTime option:disabled {
+  color: #bbb;
+  background: #f9f9f9;
+}
+
+/* ============================================================
+   NEW: Form Error State
+   ============================================================ */
+.form-api-error {
+  background: #fde8e8;
+  color: #c0392b;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: .88rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+  border-left: 4px solid #c0392b;
+}
+
+/* ============================================================
+   NEW: Success Block WhatsApp CTA
+   ============================================================ */
+.form-success-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25d366;
+  color: #fff;
+  padding: 11px 22px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: .88rem;
+  margin-top: 16px;
+  text-decoration: none;
+  transition: background .2s;
+}
+.form-success-wa:hover { background: #1ebe5c; }
+
+/* ============================================================
+   NEW: WhatsApp FAB Pulse & Tooltip Enhancement
+   ============================================================ */
+.whatsapp-fab {
+  position: fixed;
+  bottom: 100px;
+  right: 24px;
+  z-index: 500;
+  background: #25d366;
+  color: #fff;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,.4);
+  transition: transform .2s, box-shadow .2s;
+}
+.whatsapp-fab:hover { transform: scale(1.1); box-shadow: 0 8px 28px rgba(37,211,102,.5); }
+
+/* Pulse ring */
+.whatsapp-fab::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(37,211,102,.5);
+  animation: waPulse 2s ease-out infinite;
+}
+@keyframes waPulse {
+  0%   { transform: scale(1); opacity: .8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.whatsapp-tooltip {
+  position: absolute;
+  right: 64px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--charcoal);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: .78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.whatsapp-fab.show-tooltip .whatsapp-tooltip,
+.whatsapp-fab:hover .whatsapp-tooltip { opacity: 1; }
+
+/* ============================================================
+   NEW: Scroll Reveal Animations
+   ============================================================ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-reveal="left"]  { transform: translateX(-30px); }
+[data-reveal="right"] { transform: translateX(30px);  }
+[data-reveal="left"].revealed,
+[data-reveal="right"].revealed { transform: translateX(0); }
+
+/* Stagger children */
+[data-reveal][data-delay="1"] { transition-delay: .1s; }
+[data-reveal][data-delay="2"] { transition-delay: .2s; }
+[data-reveal][data-delay="3"] { transition-delay: .3s; }
+[data-reveal][data-delay="4"] { transition-delay: .4s; }
+
+/* ============================================================
+   NEW: Reviews carousel wrapper
+   ============================================================ */
+.reviews-carousel-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+.reviews-track {
+  display: flex;
+  transition: transform .5s cubic-bezier(.4,0,.2,1);
+}
+.reviews-track .review-card {
+  flex: 0 0 100%;
+  min-width: 100%;
+}
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  width: 42px; height: 42px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: var(--shadow-sm);
+  transition: background .2s, border-color .2s;
+}
+.carousel-btn:hover { background: var(--gold-pale); border-color: var(--gold); }
+.carousel-btn.prev { left: 8px; }
+.carousel-btn.next { right: 8px; }
+
+/* Only show carousel on mobile, grid on desktop */
+@media (min-width: 769px) {
+  .reviews-carousel-wrap { display: none; }
+}
+@media (max-width: 768px) {
+  .reviews-grid { display: none; }
+  .reviews-carousel-wrap { display: block; }
+}
+
+/* ============================================================
+   NEW: Sticky CTA – 3-button (Call + WhatsApp + Book)
+   ============================================================ */
+.sticky-cta {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 10px 16px;
+  z-index: 490;
+  box-shadow: 0 -4px 20px rgba(0,0,0,.1);
+  gap: 8px;
+}
+@media (max-width: 768px) {
+  .sticky-cta { display: flex; }
+  .whatsapp-fab { bottom: 80px; }
+}
+.sticky-call {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--ivory);
+  color: var(--charcoal);
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  padding: 11px;
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sticky-wa {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: #25d366;
+  color: #fff;
+  border-radius: 50px;
+  padding: 11px;
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sticky-book {
+  flex: 1.5;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gold);
+  color: var(--white);
+  border-radius: 50px;
+  padding: 11px;
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
